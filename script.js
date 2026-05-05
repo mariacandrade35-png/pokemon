@@ -1,23 +1,51 @@
-//pega os elementos da pagina pelo ID
-const campoBusca = document.getElementById('campoBusca')
-const btnBuscar = document.getElementById('btnBuscar')
-const resultado = document.getElementById('resultado')
-const msErro = document.getElementById('msErro')
-// função principal : busca o pokemon na API
+// pega os elementos da pagina pelo ID
+const campoBusca = document.getElementById('campoBusca');
+const btnBuscar = document.getElementById('btn');
+const resultado = document.getElementById('resultado');
+const msgErro = document.getElementById('msgErro');
+
+// função principal: busca o pokemon na API
 async function Buscarpokemon() {
-    const none= campoBusca.ariaValueMax.tolowercase().trin();}
-//verifica se o campo setá vazio
-    if (none === ''){
-       alerta('digite o nome de um pokemon')  
-    return
-}
-try{
-    //faz a requisição para o pokeAPI
-    const resposta = await fetch('https//pokeapi.co/api/v2/pokemon/$(none)')
 
-    //o pokemon não existe, lança um erro
-    if (iersposta.ok) throw new Erro('não encontrado')
+    const nome = campoBusca.value.toLowerCase().trim();
 
-    //converse a resposta para json
-    const dados = await resposta.json();
+    // verifica se o campo está vazio
+    if (nome === '') {
+        alert('Digite o nome de um Pokémon');
+        return;
     }
+
+    try {
+        // faz a requisição
+        const resposta = await fetch(`https://pokeapi.co/api/v2/pokemon/${nome}`);
+
+        if (!resposta.ok) throw new Error('Não encontrado');
+
+        const dados = await resposta.json();
+
+        // preenche os dados
+        document.getElementById('pokeNome').textContent = dados.name;
+        document.getElementById('pokeID').textContent = dados.id;
+        document.getElementById('pokeAltura').textContent = dados.height;
+        document.getElementById('pokePeso').textContent = dados.weight;
+        document.getElementById('pokeTipo').textContent = dados.types[0].type.name;
+        document.getElementById('pokeimg').src = dados.sprites.front_default;
+
+        // mostra resultado
+        resultado.classList.remove('escondido');
+        msgErro.classList.add('escondido');
+
+    } catch (erro) {
+        // mostra erro
+        resultado.classList.add('escondido');
+        msgErro.classList.remove('escondido');
+    }
+}
+
+// clique no botão
+btnBuscar.addEventListener('click', Buscarpokemon);
+
+// tecla Enter
+campoBusca.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') Buscarpokemon();
+});

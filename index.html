@@ -3,27 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>pokedex-senai</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+        <script src="script.js" defer></script>
+        <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
+
+
+<div class="container">
     <h2>Busca do Pokémon</h2>
+
     <input type="text" id="campoBusca" 
-    placeholder="digite o nome do pokémon...">
-    <button id="bnt">Pesquisar</button>
+    placeholder="Digite o nome do Pokémon...">
+
+    <button id="btn">Pesquisar</button>
+
     <div id="resultado" class="escondido">
-    <img id="pokeimg" src="" alt="imagem do pokémon">
-    <h3 id="pokeNome"></h3>
-    <p><strong>ID:</strong><span id="pokeID"></span></p>
-    <p><strong>Altura:</strong><span id="pokeID"></span></p>
-    <p><strong>Peso:</strong><span id="pokeID"></span></p>
-    <p><strong>Tipo:</strong><span id="pokeID"></span></p>
-    <!-- mensagem de erro (começa escondido)-->    
-     <div id="msgErro" class="escondido">
-     pokemon não encontrado. tente novamente!
+        <img id="pokeimg" src="" alt="imagem do Pokémon">
+        <h3 id="pokeNome"></h3>
+
+        <p><strong>ID:</strong> <span id="pokeID"></span></p>
+        <p><strong>Altura:</strong> <span id="pokeAltura"></span></p>
+        <p><strong>Peso:</strong> <span id="pokePeso"></span></p>
+        <p><strong>Tipo:</strong> <span id="pokeTipo"></span></p>
     </div>
-</div>
+
+    <div id="msgErro" class="escondido">
+        Pokémon não encontrado. Tente novamente!
+    </div>
 </div>
 </body>
 </html>
